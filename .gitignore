@@ -46,6 +46,8 @@ data/*.xlsx
 model/*.pth
 model/*.bin
 model/*.h5
+model/bert_model/pytorch_model.bin
+model/model/bert_model/pytorch_model.bin
 !model/.gitkeep
 
 # OS
