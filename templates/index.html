@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fake News Detector</title>
+</head>
+<body>
+    <h2>Bangla Fake News Detector</h2>
+    <textarea id="news" rows="6" cols="60"></textarea><br><br>
+    <button onclick="predict()">Predict</button>
+    <h3 id="result"></h3>
+
+<script>
+function predict(){
+    fetch("/predict", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({text: document.getElementById("news").value})
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("result").innerText = data.result || data.error;
+    });
+}
+</script>
+</body>
+</html>
